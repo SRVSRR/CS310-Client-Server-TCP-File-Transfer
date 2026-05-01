@@ -1,25 +1,41 @@
-# CS310 Assignment 1: File Transfer Application
+# CS310 Assignment 1: TCP File Transfer Application
 
-## Contributing
-Rohan Nand: S11234883
-Zhixian Chen：S11230686
+## Contributors
+- Rohan Nand (S11234883)
+- Zhixian Chen (S11230686)
 
-## Project Description
-This project achieves a simple TCP file transfer application by implementing a server and client using TCP sockets in Python3
+## Overview
+A simple TCP file transfer system in Python 3 with a custom, line-based application protocol. The client requests a file by name, the server validates the request, and the file is streamed in fixed-size chunks.
 
-## Prerequisites
-Ensure Python 3 is installed and added into system path on system
-Ensure fileserver.py, client.py and the files to be transferred are under the same directory
+## Requirements
+- Python 3.x
+- Run fileserver.py, client.py, and the files to be transferred from the same directory
 
-## How to run
-1. Run "Python3 fileserver.py" in a terminal at first, console will print a message showing the server is waiting for a connection from client
-2. Run "Python3 client.py" in a separate terminal, it will connect to the server automatically and prompt users to enter the name of the file to be downloaded
-3. Once file transferred, client process will be terminated. The connection between server and client closes
+## Quick Start
+1. Start the server:
+	```
+	python3 fileserver.py
+	```
+2. Start the client in another terminal:
+	```
+	python3 client.py
+	```
+3. Enter the file name when prompted.
+4. The client saves the file and exits. The server keeps running until you stop it.
 
-## Functionalities
-1. This project achieves TCP 3-way handshakes by python built-in library and custom application-layer protocol.
-2. The server validates file request from the client and prevents Path Traversal attacks
-3. The file will be read in binary mode and transferred through multiple 4096-byte data chunks to achieve reliable communications
-4. During file transmission, the download percentage be displayed and updated on time
-5. Connection error and I/O error will be handled and displayed
+## Protocol Summary
+- Client request: FILE_REQUEST|<filename>\n
+- Server responses:
+  - STATUS|OK|<filename>|<size>\n
+  - STATUS|ERROR|<message>\n
+
+## Features
+- Custom request/response headers on top of TCP
+- Server-side filename validation using basename to block path traversal
+- Binary transfer in 4096-byte chunks
+- Client-side progress reporting during download
+- Connection and I/O error handling on both ends
+
+## Output Files
+By default, the client saves downloads as <name>_downloaded.<ext> in the current directory.
 
